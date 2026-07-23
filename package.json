@@ -1,0 +1,48 @@
+{
+  "name": "rulelens",
+  "version": "0.1.0",
+  "description": "See which AI coding-agent instructions apply to any file before the agent does.",
+  "type": "module",
+  "bin": {
+    "rulelens": "./bin/rulelens.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check bin/rulelens.js && node --check src/analyze.js && node --check src/cli.js && node --check src/discovery.js && node --check src/explain.js && node --check src/format.js && node --check src/frontmatter.js && node --check src/glob.js && node --check src/index.js",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "agents-md",
+    "claude-code",
+    "codex",
+    "cursor",
+    "github-copilot",
+    "gemini-cli",
+    "ai-agents",
+    "context-engineering",
+    "developer-tools",
+    "cli"
+  ],
+  "author": "Divyanshu Mishra",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/divyanshu-iitian/rulelens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/divyanshu-iitian/rulelens/issues"
+  },
+  "homepage": "https://github.com/divyanshu-iitian/rulelens#readme"
+}
