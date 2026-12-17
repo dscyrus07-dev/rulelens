@@ -31,9 +31,17 @@ function referencedPaths(instruction) {
     references.push(match[1]);
   }
   for (const match of instruction.body.matchAll(
-    /\[[^\]]+\]\((?!https?:|mailto:|#)([^)#]+)(?:#[^)]+)?\)/g,
+    /\[[^\]]+\]\((?!https?:|mailto:|#)([^)\s#]+)(?:#[^)]+)?\)/g,
   )) {
-    references.push(match[1]);
+    // Markdown links may carry %-encoding (spaces) or a "title" attribute;
+    // both would false-positive as missing files.
+    let reference = match[1];
+    try {
+      reference = decodeURIComponent(reference);
+    } catch {
+      // Leave undecodable escapes untouched; fs.access will report them.
+    }
+    references.push(reference);
   }
   return references;
 }

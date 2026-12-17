@@ -30,7 +30,12 @@ export function parseFrontmatter(content) {
     return { attributes: {}, body: normalized, hasFrontmatter: false };
   }
 
-  const end = normalized.indexOf("\n---\n", 4);
+  // The closing delimiter may sit at EOF without a trailing newline —
+  // `---\nkey: v\n---` is valid frontmatter, not malformed.
+  let end = normalized.indexOf("\n---\n", 4);
+  if (end === -1 && normalized.endsWith("\n---")) {
+    end = normalized.length - 4;
+  }
   if (end === -1) {
     return {
       attributes: {},

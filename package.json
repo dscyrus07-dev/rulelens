@@ -39,10 +39,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/divyanshu-iitian/rulelens.git"
+    "url": "git+https://github.com/dscyrus07-dev/rulelens.git"
   },
   "bugs": {
-    "url": "https://github.com/divyanshu-iitian/rulelens/issues"
+    "url": "https://github.com/dscyrus07-dev/rulelens/issues"
   },
-  "homepage": "https://github.com/divyanshu-iitian/rulelens#readme"
+  "homepage": "https://github.com/dscyrus07-dev/rulelens#readme"
 }

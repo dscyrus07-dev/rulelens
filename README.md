@@ -6,7 +6,7 @@
 
 `AGENTS.md`, `CLAUDE.md`, Cursor rules, Copilot instructions, and `GEMINI.md` all have different scopes. RuleLens turns that invisible context into an explainable map.
 
-[![CI](https://github.com/divyanshu-iitian/rulelens/actions/workflows/ci.yml/badge.svg)](https://github.com/divyanshu-iitian/rulelens/actions/workflows/ci.yml)
+[![CI](https://github.com/dscyrus07-dev/rulelens/actions/workflows/ci.yml/badge.svg)](https://github.com/dscyrus07-dev/rulelens/actions/workflows/ci.yml)
 [![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/runtime_dependencies-0-2563eb)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a.svg)](LICENSE)
@@ -46,19 +46,19 @@ It is deterministic, local-only, and makes no model or network calls.
 Run directly from GitHub:
 
 ```bash
-npx github:divyanshu-iitian/rulelens scan .
+npx github:dscyrus07-dev/rulelens scan .
 ```
 
 Explain one target for every supported agent:
 
 ```bash
-npx github:divyanshu-iitian/rulelens explain src/api/users.ts --agent all
+npx github:dscyrus07-dev/rulelens explain src/api/users.ts --agent all
 ```
 
 Clone for local development:
 
 ```bash
-git clone https://github.com/divyanshu-iitian/rulelens.git
+git clone https://github.com/dscyrus07-dev/rulelens.git
 cd rulelens
 npm link
 rulelens --help
@@ -170,7 +170,7 @@ CI example:
 
 ```yaml
 - name: Check AI agent instructions
-  run: npx github:divyanshu-iitian/rulelens check . --strict
+  run: npx github:dscyrus07-dev/rulelens check . --strict
 ```
 
 ## Design principles
@@ -211,3 +211,11 @@ RuleLens only reads repository files. It does not execute discovered instruction
 ## License
 
 [MIT](LICENSE) © Divyanshu Mishra.
+
+This repository is a maintained derivative of
+[divyanshu-iitian/rulelens](https://github.com/divyanshu-iitian/rulelens)
+(forked at the initial commit), published for portfolio purposes by
+[dscyrus07-dev](https://github.com/dscyrus07-dev). Changes since the fork
+point are recorded in `CHANGELOG.md` and
+[`docs/technical-audit.md`](docs/technical-audit.md). The MIT license and
+copyright notice are retained.

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import process from "node:process";
 
 import {
@@ -12,6 +13,10 @@ import {
   printScan,
   serializeInstruction,
 } from "./format.js";
+
+const { version: VERSION } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+);
 
 const HELP = `RuleLens - see which AI coding-agent instructions apply before the agent does
 
@@ -83,12 +88,12 @@ export async function run(argv) {
   const { positional, options } = parseArguments(argv);
   const [command = "help", ...rest] = positional;
 
-  if (options.help || command === "help") {
-    console.log(HELP);
+  if (options.version || command === "version") {
+    console.log(VERSION);
     return;
   }
-  if (options.version || command === "version") {
-    console.log("0.1.0");
+  if (options.help || command === "help") {
+    console.log(HELP);
     return;
   }
 

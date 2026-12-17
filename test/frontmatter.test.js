@@ -41,3 +41,19 @@ test("reports malformed frontmatter without discarding content", () => {
   assert.equal(parsed.malformed, true);
   assert.equal(parsed.hasFrontmatter, false);
 });
+
+test("accepts a closing delimiter at EOF without a trailing newline", () => {
+  // ---\nkey: v\n--- is valid frontmatter; previously flagged malformed.
+  const parsed = parseFrontmatter('---\ndescription: "Edge"\n---');
+  assert.equal(parsed.hasFrontmatter, true);
+  assert.equal(parsed.malformed, false);
+  assert.equal(parsed.attributes.description, "Edge");
+  assert.equal(parsed.body, "");
+});
+
+test("accepts frontmatter ending at EOF followed by no body", () => {
+  const parsed = parseFrontmatter('---\nglobs: ["a/**"]\n---\n');
+  assert.equal(parsed.hasFrontmatter, true);
+  assert.deepEqual(parsed.attributes.globs, ["a/**"]);
+  assert.equal(parsed.body, "");
+});

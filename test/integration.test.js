@@ -117,6 +117,39 @@ test("reports broken references, dead globs, and instruction drift", async (t) =
   assert.equal(report.summary.errors, 1);
 });
 
+test("accepts percent-encoded and titled markdown references", async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rulelens-refs-"));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const files = {
+    "CLAUDE.md":
+      "# Claude\nSee [guide](docs/my%20guide.md) and [ref](docs/ref.md \"reference\").\n",
+    "docs/my guide.md": "# Guide\n",
+    "docs/ref.md": "# Ref\n",
+  };
+  for (const [relativePath, content] of Object.entries(files)) {
+    const destination = path.join(root, relativePath);
+    await fs.mkdir(path.dirname(destination), { recursive: true });
+    await fs.writeFile(destination, content);
+  }
+
+  const report = await checkRepository(root);
+  assert.equal(
+    report.findings.filter((item) => item.code === "RL008").length,
+    0,
+  );
+});
+
+test("--version reads the package manifest", async (t) => {
+  const bin = path.resolve("bin/rulelens.js");
+  const { stdout } = await execFileAsync(process.execPath, [bin, "--version"], {
+    cwd: path.resolve("."),
+  });
+  const manifest = JSON.parse(
+    await fs.readFile(path.resolve("package.json"), "utf8"),
+  );
+  assert.equal(stdout.trim(), manifest.version);
+});
+
 test("CLI emits stable JSON output", async (t) => {
   const root = await createFixture();
   t.after(() => fs.rm(root, { recursive: true, force: true }));

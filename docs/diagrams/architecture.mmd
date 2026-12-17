@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph CLI["bin + cli"]
+        B[bin/rulelens.js] --> C[cli.js<br/>scan · explain · check]
+    end
+
+    subgraph Core["src/"]
+        D[discovery.js<br/>walk + classify]
+        F[frontmatter.js<br/>subset YAML parser]
+        G[glob.js<br/>glob→RegExp + negation]
+        A[analyze.js<br/>RL001–RL010]
+        E[explain.js<br/>applies/conditional/<br/>does-not-apply]
+        O[format.js<br/>text + JSON schemaVersion:1]
+    end
+
+    FS[(repo files<br/>AGENTS.md · CLAUDE.md ·<br/>.cursor/rules · …)]
+
+    C -->|scan| D
+    C -->|check| A
+    C -->|explain| E
+    FS --> D
+    D --> F
+    D --> A
+    E --> G
+    A --> G
+    A -->|fs.access on refs| FS
+    A --> O
+    E --> O
+    D --> O
+    O -->|stdout/exit codes| C

@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant C as cli.js
+    participant D as discovery.js
+    participant E as explain.js
+
+    U->>C: explain src/api/users.ts --agent all
+    C->>D: scanRepository(root)
+    D->>D: walk files → classify per format<br/>(kind, agents, mode, scope, patterns)
+    D-->>E: instruction list
+    loop per agent
+        E->>E: filter instructions → decisionFor(target)
+        Note over E: always → applies<br/>ancestor → scope prefix check<br/>path → glob match<br/>agent-requested → conditional
+        opt agent = codex
+            E->>E: AGENTS.override.md in scope<br/>→ mark AGENTS.md does-not-apply
+        end
+    end
+    E-->>C: { schemaVersion:1, target, agents{} }
+    C-->>U: applies/conditional + reasons<br/>(or --json)

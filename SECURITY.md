@@ -20,6 +20,6 @@ Repository traversal skips common generated and dependency directories including
 
 Please report a vulnerability through GitHub's private security advisory flow:
 
-https://github.com/divyanshu-iitian/rulelens/security/advisories/new
+https://github.com/dscyrus07-dev/rulelens/security/advisories/new
 
 Do not open a public issue for vulnerabilities that could expose user data or enable code execution.
